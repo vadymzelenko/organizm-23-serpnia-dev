@@ -43,43 +43,27 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
   }
 
-  // GSAP анімації
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const heroImage = document.querySelector('.hero-image-wrapper');
-    if (heroImage) {
-      gsap.fromTo(
-        heroImage,
-        { scale: 1.05, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out' }
-      );
-    }
-
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-      gsap.fromTo(
-        heroContent.children,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power3.out', delay: 0.3 }
-      );
-    }
-
-    gsap.utils.toArray('.reveal').forEach((elem) => {
-      gsap.fromTo(
-        elem,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: elem, start: 'top 85%' } }
-      );
+  // Поява блоків при скролі — без зовнішніх бібліотек
+  const revealItems = [...document.querySelectorAll('.reveal')];
+  document.querySelectorAll('.gsap-stagger').forEach((container) => {
+    [...container.children].forEach((child, i) => {
+      child.style.setProperty('--d', `${Math.min(i, 5) * 0.07}s`);
+      revealItems.push(child);
     });
+  });
 
-    gsap.utils.toArray('.gsap-stagger').forEach((container) => {
-      gsap.fromTo(
-        container.children,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: container, start: 'top 85%' } }
-      );
-    });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealItems.forEach((el) => io.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
   }
 
   // Картки тренерів (клік — показати інформацію)

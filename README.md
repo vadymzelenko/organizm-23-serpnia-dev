@@ -24,6 +24,13 @@ npm run css:build   # або npm run css:watch під час роботи
 
 - `img/hero`, `img/trainers`, `img/space` — WebP у двох розмірах (`-480` і `-800`).
 - Іконки Lucide вбудовані в HTML як inline SVG.
+- `img/noise.webp` — плитка «шуму» для фону.
+
+## Швидкість завантаження
+
+- Шрифти Inter та Oswald лежать у `fonts/` (кирилиця + латиниця, woff2) і підвантажуються з того ж домену з `preload`.
+- Зовнішніх скриптів немає: анімації появи — CSS + `IntersectionObserver` у `js/main.js`.
+- Кешування на Vercel налаштоване у `vercel.json`.
 
 ## Порівняння фото К. Зарицької
 
